@@ -1,0 +1,16 @@
+import { pgEnum } from 'drizzle-orm/pg-core'
+
+export const islandEnum = pgEnum('island', ['trinidad', 'tobago'])
+export const operatorTypeEnum = pgEnum('operator_type', ['public', 'private', 'community'])
+export const transportTypeEnum = pgEnum('transport_type', ['bus', 'maxi_taxi'])
+export const directionEnum = pgEnum('route_direction', ['outbound', 'inbound', 'loop'])
+export const stopTypeEnum = pgEnum('stop_type', ['bus_stop', 'terminal', 'maxi_taxi_stand', 'other'])
+export const accessibilityEnum = pgEnum('accessibility', ['unknown', 'accessible', 'inaccessible'])
+export const verificationStatusEnum = pgEnum('verification_status', ['unverified', 'verified', 'disputed'])
+export const sourceTypeEnum = pgEnum('source_type', ['official', 'open_data', 'community', 'field_survey', 'other'])
+export const reliabilityLevelEnum = pgEnum('reliability_level', ['unknown', 'low', 'medium', 'high'])
+export const permissionStatusEnum = pgEnum('permission_status', ['unknown', 'permitted', 'restricted'])
+export const terminalTypeEnum = pgEnum('terminal_type', ['bus_terminal', 'maxi_taxi_stand', 'interchange', 'other'])
+export const currencyEnum = pgEnum('currency_enum', ['TTD'])
+export const passengerTypeEnum = pgEnum('passenger_type', ['adult', 'child', 'student', 'senior', 'concession'])
+export const calendarExceptionTypeEnum = pgEnum('calendar_exception_type', ['added', 'removed'])
