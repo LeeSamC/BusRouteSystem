@@ -1,8 +1,2 @@
 # Trinidad and Tobago Bus Route System
 
-The server's PostgreSQL/Drizzle schemas model operators, stops, terminals,
-directed routes, map geometry, calendars, schedules, fares and data provenance.
-
-See server/src/db/README.md for the model, relationships, migration instructions,
-and validation commands. The map interface and real transit-data import are not
-implemented yet.
