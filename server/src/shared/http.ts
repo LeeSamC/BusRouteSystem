@@ -52,6 +52,17 @@ export const errorHandler: ErrorRequestHandler = (
         res.status(error.status).json({error: error.message})
         return
     }
+
+    if (error instanceof z.ZodError) {
+        res.status(400).json({
+            error: 'Invalid request',
+            issues: error.issues.map(issue => ({
+                path: issue.path,
+                message: issue.message,
+            })),
+        })
+        return
+    }
     
     if (typeof error === 'object' && error !== null && 'status' in error) {
 
@@ -62,6 +73,11 @@ export const errorHandler: ErrorRequestHandler = (
 
         if (error.status === 413) {
             res.status(413).json({ error: 'Request body is too large' })
+            return
+        }
+
+        if (error.status === 415) {
+            res.status(415).json({ error: 'Unsupported request body encoding' })
             return
         }
     }
