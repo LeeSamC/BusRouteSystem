@@ -1,12 +1,10 @@
 import {createHash, timingSafeEqual} from 'node:crypto'
 import {Router} from 'express'
 import { and, asc, eq, gte, lt } from 'drizzle-orm'
-import { properties, z } from 'zod'
+import { z } from 'zod'
 import { db } from '../db'
 import { routes, vehicleLocations, vehicles } from '../db/schema'
 import { HttpError, idParams, paginate, paginationFields } from '../shared/http'
-import { features } from 'node:process'
-import { geometry } from 'drizzle-orm/pg-core'
 
 export const router = Router()
 
