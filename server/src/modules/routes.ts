@@ -5,7 +5,6 @@ import { db } from '../db'
 
 import { directionEnum, islandEnum, operators, routeShapes, routeStops, routes,stopMasters,transportTypeEnum } from '../db/schema'
 import { HttpError, idParams, paginate, paginationFields } from '../shared/http'
-import { geometry } from 'drizzle-orm/pg-core'
 
 export const router = Router()
 
