@@ -1,11 +1,9 @@
 import {Router} from 'express'
 import {and, asc, eq, gte, lte} from 'drizzle-orm'
-import {properties, z} from 'zod'
+import {z} from 'zod'
 import {db} from '../db'
 import { islandEnum, routeStops, routes, stopMasters } from '../db/schema'
 import { HttpError, idParams, paginate, paginationFields, queryNumber } from '../shared/http'
-import { features } from 'process'
-import { geometry } from 'drizzle-orm/pg-core'
 
 export const router = Router()
 
