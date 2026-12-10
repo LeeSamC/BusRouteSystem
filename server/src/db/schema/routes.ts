@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm'
-import { boolean, check, index, pgTable, text, uuid, varchar } from 'drizzle-orm/pg-core'
+import { boolean, check, pgTable, text, uuid, varchar } from 'drizzle-orm/pg-core'
 import { nonBlank } from './constraints'
 import { dataSources } from './dataSources'
 import { directionEnum, islandEnum, transportTypeEnum } from './enums'
@@ -20,4 +20,7 @@ export const routes = pgTable('routes', {
     isActive: boolean('is_active').notNull().default(true),
     sourceId: uuid('source_id').references(() => dataSources.id, { onDelete: 'set null' }),
     notes: text('notes'),
-})
+}, (table) => [
+    nonBlank('routes_name_non_blank', table.name),
+    check('routes_color_hex', sql`${table.color} ~ '^[0-9A-Fa-f]{6}$'`),
+])
