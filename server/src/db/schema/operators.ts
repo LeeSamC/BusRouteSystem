@@ -1,5 +1,6 @@
 import { pgTable, text, uuid, varchar } from 'drizzle-orm/pg-core'
 import { dataSources } from './dataSources'
+import { nonBlank } from './constraints'
 import { operatorTypeEnum } from './enums'
 
 export const operators = pgTable('operators', {
@@ -12,4 +13,4 @@ export const operators = pgTable('operators', {
     website: text('website'),
     sourceId: uuid('source_id').references(() => dataSources.id, { onDelete: 'set null' }),
     notes: text('notes'),
-})
+}, (table) => [nonBlank('operators_name_non_blank', table.name)])
