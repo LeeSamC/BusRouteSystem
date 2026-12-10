@@ -9,7 +9,9 @@ import { paginate, paginationFields, routeParams } from '../shared/http'
 export const router = Router({mergeParams: true})
 
 const scheduleQuery = z.object({
-    date: z.iso.date(),
+    date: z.iso.date().refine(value => !value.startsWith('0000-'), {
+        message: 'Date year must be between 0001 and 9999',
+    }),
     ...paginationFields
 })
 
@@ -17,7 +19,7 @@ router.get('/', async (req, res) => {
     const {routeId} = routeParams.parse(req.params)
     const query = scheduleQuery.parse(req.query)
 
-    const weekday = new Date(`${query.date}T12:00:00Z`).getUTCDate()
+    const weekday = new Date(`${query.date}T12:00:00Z`).getUTCDay()
 
     const weekdayColumns = [
         serviceCalendar.sunday,
