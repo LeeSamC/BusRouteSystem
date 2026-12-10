@@ -1,4 +1,6 @@
-import { boolean, date, pgTable, uuid, varchar } from 'drizzle-orm/pg-core'
+import { sql } from 'drizzle-orm'
+import { boolean, check, date, pgTable, uuid, varchar } from 'drizzle-orm/pg-core'
+import { nonBlank } from './constraints'
 import { dataSources } from './dataSources'
 
 export const serviceCalendar = pgTable('service_calendar', {
@@ -14,4 +16,7 @@ export const serviceCalendar = pgTable('service_calendar', {
     saturday: boolean('saturday').notNull().default(false),
     sunday: boolean('sunday').notNull().default(false),
     sourceId: uuid('source_id').references(() => dataSources.id, { onDelete: 'set null' }),
-})
+}, (table) => [
+    nonBlank('service_calendar_name_non_blank', table.name),
+    check('service_calendar_dates_ordered', sql`${table.startDate} <= ${table.endDate}`),
+])
